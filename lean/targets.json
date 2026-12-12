@@ -24,6 +24,30 @@
           "value": "这一猜想细化了幂卡塔兰数的计数结果。它问的是，任意指定四个统计量的取值后，两类对象中符合条件的排列数与逆序序列数是否相同。"
         }
       },
+      "review": {
+        "boundary_cases": "At length one each class has a single object with the same tuple. Below each forbidden pattern length there can be no occurrence. Impossible statistic tuples contribute a zero count on the corresponding side.",
+        "correspondence": {
+          "conclusion": "For each prescribed quadruple, the number of eligible permutations attaining it equals the number of eligible inversion sequences attaining it.",
+          "correspondence": "Shifting permutation indices and values by one preserves order and adjacency. Shifting only the inversion sequence index translates the strict one-based bound to the inclusive zero-based bound.",
+          "definitions": "The two domains use vincular avoidance on permutations and classical avoidance on inversion sequences. The target implements the two ordered lists of statistics by counting positions or distinct values.",
+          "hypotheses": "The length is positive. The permutation has distinct entries, the inversion sequence obeys the position bound, and both avoid the specified pattern in their respective domain.",
+          "reviewer": "site-review-BCFQ4tvihATlLf7udbVSgH8fhgLLPgj_2Oih00EyESg",
+          "scope": "The proposition states the full four-coordinate conjecture in the affirmative. The three-coordinate theorem leaves the third coordinate unconstrained and supplies only partial evidence.",
+          "source_statement": "The frozen statement represents Conjecture Four dot Two of the first Lin and Fu preprint, in Section Four on page eleven. Beaton and Britt restate it as Conjecture One dot Four."
+        },
+        "dependencies": "Mathlib supplies finite indices, permutations, ranges and cardinalities. The target encodes the admissibility predicates and statistic counts directly in Lean.",
+        "domains": "Permutations are bijections of a finite index set. An inversion sequence is a function on that set into the corresponding finite value set and satisfies the pointwise position bound.",
+        "evidence": {
+          "audit_sha256": "4c15bf8523d5d450abf6d3e6c95774b269ced4936b2d55f7566030c0834e4ea2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "36063e0094374410a06100188a5ecd238d6ae57bf487b168cf820c6983bf564f"
+        },
+        "nonvacuity": "The increasing permutation and the all-zero inversion sequence provide eligible objects at every positive length. Their existence makes both domains nonempty while the conjecture compares all statistic fibers.",
+        "preparer": "site-publication-7082943f16d95728f3e6ed3d9a450ac893beacf6",
+        "reviewer": "site-review-BCFQ4tvihATlLf7udbVSgH8fhgLLPgj_2Oih00EyESg",
+        "source_sha256": "59ae89fdf03e4472a74fd0fd383a83c6cc7c3baa85262109d16700b6d70a8f5c",
+        "target_digest": "74d44ef2a034d851fbe9f13372695fee78588f689e0bfa56fc54bb05e277b89c"
+      },
       "source": {
         "authors": [
           "Zhicong Lin",
@@ -35,7 +59,7 @@
         "revision": "7082943f16d95728f3e6ed3d9a450ac893beacf6",
         "sha256": "59ae89fdf03e4472a74fd0fd383a83c6cc7c3baa85262109d16700b6d70a8f5c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "74d44ef2a034d851fbe9f13372695fee78588f689e0bfa56fc54bb05e277b89c"
     }
   }
