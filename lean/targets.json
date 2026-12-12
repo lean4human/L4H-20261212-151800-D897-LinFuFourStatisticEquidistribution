@@ -9,5 +9,34 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-151800-D897-LinFuFourStatisticEquidistribution",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove or disprove that for every positive integer $n$, the following two tuples have the same joint distribution.\n\n$$\n\\begin{aligned}\n&\\bigl(\\operatorname{rmin}(\\pi),\\operatorname{lmin}(\\pi),\\operatorname{rmax}(\\pi),\\operatorname{asc}(\\pi)\\bigr)\n   &&(\\pi\\in P_n),\\\\\n&\\bigl(\\operatorname{zero}(e),\\operatorname{max}(e),\\operatorname{rmin}(e),\\operatorname{rep}(e)\\bigr)\n   &&(e\\in I_n).\n\\end{aligned}\n$$\n\nEquivalently, for every $(a,b,c,d)\\in\\mathbb{Z}_{\\ge 0}^{4}$, the number of permutations in $P_n$ whose tuple equals $(a,b,c,d)$ is the same as the number of inversion sequences in $I_n$ whose tuple equals $(a,b,c,d)$.",
+          "title": "Lin and Fu's conjecture on the joint distribution of four statistics for permutations and inversion sequences",
+          "value": "The conjecture refines the enumeration by powered Catalan numbers. It asks whether the permutation and inversion sequence classes have equal counts for every prescribed combination of the four statistics."
+        },
+        "zh": {
+          "statement": "证明或否证以下命题。对每个正整数 $n$，下列两个四元组的联合分布相同。\n\n$$\n\\begin{aligned}\n&\\bigl(\\operatorname{rmin}(\\pi),\\operatorname{lmin}(\\pi),\\operatorname{rmax}(\\pi),\\operatorname{asc}(\\pi)\\bigr)\n   &&(\\pi\\in P_n),\\\\\n&\\bigl(\\operatorname{zero}(e),\\operatorname{max}(e),\\operatorname{rmin}(e),\\operatorname{rep}(e)\\bigr)\n   &&(e\\in I_n).\n\\end{aligned}\n$$\n\n等价地，对每个 $(a,b,c,d)\\in\\mathbb{Z}_{\\ge 0}^{4}$，$P_n$ 中第一个四元组等于 $(a,b,c,d)$ 的排列数，等于 $I_n$ 中第二个四元组等于 $(a,b,c,d)$ 的逆序序列数。",
+          "title": "Lin 与 Fu 关于排列和逆序序列四项统计量联合分布的猜想",
+          "value": "这一猜想细化了幂卡塔兰数的计数结果。它问的是，任意指定四个统计量的取值后，两类对象中符合条件的排列数与逆序序列数是否相同。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Zhicong Lin",
+          "Shishuo Fu"
+        ],
+        "locator": "Section Four, Conjecture Four dot Two, page eleven.",
+        "path": "README.md",
+        "prior_credit": "Andrew M. Baxter and Mark Shattuck posed the earlier enumeration conjecture. Zhicong Lin and Shishuo Fu posed the four-statistic refinement and reported checking it for lengths one through nine. Nicholas Beaton and Nathan Britt proved the joint marginal of the first, second and fourth coordinates in Theorem One dot Six. The third coordinate pairs right-to-left maxima of permutations with right-to-left minima of inversion sequences and lies outside that theorem.",
+        "revision": "7082943f16d95728f3e6ed3d9a450ac893beacf6",
+        "sha256": "59ae89fdf03e4472a74fd0fd383a83c6cc7c3baa85262109d16700b6d70a8f5c"
+      },
+      "state": "preparing",
+      "target_digest": "74d44ef2a034d851fbe9f13372695fee78588f689e0bfa56fc54bb05e277b89c"
+    }
+  }
 }
