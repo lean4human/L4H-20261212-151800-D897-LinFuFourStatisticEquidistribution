@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Prove or disprove that for every positive integer $n$, the following two tuples have the same joint distribution.",
+      "id": "positive-length",
+      "lean_fragment": "def wishpool_target_prop : Prop := (\n∀ n : ℕ, 0 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $[n]=\\{1,\\ldots,n\\}$. Let $P_n$ be the set of permutations $\\pi=\\pi_1\\cdots\\pi_n$ of $[n]$ that avoid the vincular pattern $23\\text{-}1\\text{-}4$. An occurrence consists of indices $i,j,k,\\ell\\in[n]$ with $j=i+1<k<\\ell$ and $\\pi_k<\\pi_i<\\pi_j<\\pi_\\ell$.",
+      "id": "permutation-avoidance",
+      "lean_fragment": "  let avoidsPermutationPattern (π : Equiv.Perm (Fin n)) : Prop :=\n    ¬ ∃ i j k l : Fin n,\n      j.val = i.val + 1 ∧ j < k ∧ k < l ∧\n        π k < π i ∧ π i < π j ∧ π j < π l",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $I_n$ be the set of inversion sequences $e=(e_1,\\ldots,e_n)$ with $0\\le e_i<i$ for each $i\\in[n]$ that avoid the classical pattern $110$. An occurrence consists of indices $i<j<k$ in $[n]$ with $e_i=e_j>e_k$.",
+      "id": "inversion-sequence-avoidance",
+      "lean_fragment": "  let isAvoidingInversionSequence (e : Fin n → Fin n) : Prop :=\n    (∀ i : Fin n, (e i).val ≤ i.val) ∧\n      ¬ ∃ i j k : Fin n, i < j ∧ j < k ∧ e i = e j ∧ e k < e i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a word $w$, $\\operatorname{rmin}(w)$ counts entries strictly smaller than all entries to their right. For a permutation $\\pi$, $\\operatorname{lmin}(\\pi)$ counts entries strictly smaller than all entries to their left, $\\operatorname{rmax}(\\pi)$ counts entries strictly larger than all entries to their right, and $\\operatorname{asc}(\\pi)$ counts positions $1\\le i<n$ with $\\pi_i<\\pi_{i+1}$.",
+      "id": "record-and-ascent-statistics",
+      "lean_fragment": "  let rightToLeftMinima (w : Fin n → Fin n) : ℕ :=\n    Nat.card {i : Fin n // ∀ j : Fin n, i < j → w i < w j}\n  let permutationStatistics (π : Equiv.Perm (Fin n)) : ℕ × ℕ × ℕ × ℕ :=\n    (rightToLeftMinima π,\n      Nat.card {i : Fin n // ∀ j : Fin n, j < i → π i < π j},\n      Nat.card {i : Fin n // ∀ j : Fin n, i < j → π j < π i},\n      Nat.card {i : Fin n // ∃ j : Fin n, j.val = i.val + 1 ∧ π i < π j})",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For an inversion sequence $e$, $\\operatorname{zero}(e)$ counts zero entries, $\\operatorname{max}(e)$ counts positions $i$ with $e_i=i-1$, and $\\operatorname{rep}(e)=n-|\\{e_1,\\ldots,e_n\\}|$.",
+      "id": "inversion-sequence-statistics",
+      "lean_fragment": "  let inversionStatistics (e : Fin n → Fin n) : ℕ × ℕ × ℕ × ℕ :=\n    (Nat.card {i : Fin n // (e i).val = 0},\n      Nat.card {i : Fin n // (e i).val = i.val},\n      rightToLeftMinima e,\n      n - Nat.card (Set.range e))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\begin{aligned}\n&\\bigl(\\operatorname{rmin}(\\pi),\\operatorname{lmin}(\\pi),\\operatorname{rmax}(\\pi),\\operatorname{asc}(\\pi)\\bigr)\n   &&(\\pi\\in P_n),\\\\\n&\\bigl(\\operatorname{zero}(e),\\operatorname{max}(e),\\operatorname{rmin}(e),\\operatorname{rep}(e)\\bigr)\n   &&(e\\in I_n).\n\\end{aligned}\n$$\n\nEquivalently, for every $(a,b,c,d)\\in\\mathbb{Z}_{\\ge 0}^{4}$, the number of permutations in $P_n$ whose tuple equals $(a,b,c,d)$ is the same as the number of inversion sequences in $I_n$ whose tuple equals $(a,b,c,d)$.",
+      "id": "four-coordinate-equidistribution",
+      "lean_fragment": "  ∀ a b c d : ℕ,\n    Nat.card {π : Equiv.Perm (Fin n) //\n      avoidsPermutationPattern π ∧ permutationStatistics π = (a, b, c, d)} =\n    Nat.card {e : Fin n → Fin n //\n      isAvoidingInversionSequence e ∧ inversionStatistics e = (a, b, c, d)}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7082943f16d95728f3e6ed3d9a450ac893beacf6",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses joint equidistribution as equality of the two finite counts for every positive length and every ordered quadruple of nonnegative integers. Its third coordinate pairs right-to-left maxima of permutations with right-to-left minima of inversion sequences.",
+      "credit": "Zhicong Lin and Shishuo Fu posed the four-statistic conjecture and reported checking lengths one through nine. Andrew M. Baxter and Mark Shattuck posed the earlier enumeration question. Nicholas Beaton and Nathan Britt proved joint equidistribution of the first, second and fourth coordinates in their theorem on the three-statistic marginal.",
+      "motivation": "The powered Catalan enumeration counts each avoidance class by length. Lin and Fu ask whether the counts still agree after prescribing all four statistics simultaneously.",
+      "statement": "Prove or disprove that for every positive integer $n$, the following two tuples have the same joint distribution.\n\n$$\n\\begin{aligned}\n&\\bigl(\\operatorname{rmin}(\\pi),\\operatorname{lmin}(\\pi),\\operatorname{rmax}(\\pi),\\operatorname{asc}(\\pi)\\bigr)\n   &&(\\pi\\in P_n),\\\\\n&\\bigl(\\operatorname{zero}(e),\\operatorname{max}(e),\\operatorname{rmin}(e),\\operatorname{rep}(e)\\bigr)\n   &&(e\\in I_n).\n\\end{aligned}\n$$\n\nEquivalently, for every $(a,b,c,d)\\in\\mathbb{Z}_{\\ge 0}^{4}$, the number of permutations in $P_n$ whose tuple equals $(a,b,c,d)$ is the same as the number of inversion sequences in $I_n$ whose tuple equals $(a,b,c,d)$.",
+      "title": "Lin and Fu's conjecture on the joint distribution of four statistics for permutations and inversion sequences"
+    },
+    "zh": {
+      "contribution": "目标用两个有限集合的计数相等表达联合等分布，对每个正长度和每个非负整数有序四元组分别比较。第三坐标将排列的从右向左极大项和逆序序列的从右向左极小项相配。",
+      "credit": "Zhicong Lin 与 Shishuo Fu 提出四项统计量的猜想，并报告核验了长度一至九。Andrew M. Baxter 与 Mark Shattuck 提出较早的计数问题。Nicholas Beaton 与 Nathan Britt 证明了第一、第二和第四坐标的联合边际分布相同。",
+      "motivation": "幂卡塔兰数给出了这两类规避对象在各长度下的总数。Lin 与 Fu 进一步问，同时指定四项统计量后，两类对象的个数是否仍然相等。",
+      "statement": "证明或否证以下命题。对每个正整数 $n$，下列两个四元组的联合分布相同。\n\n$$\n\\begin{aligned}\n&\\bigl(\\operatorname{rmin}(\\pi),\\operatorname{lmin}(\\pi),\\operatorname{rmax}(\\pi),\\operatorname{asc}(\\pi)\\bigr)\n   &&(\\pi\\in P_n),\\\\\n&\\bigl(\\operatorname{zero}(e),\\operatorname{max}(e),\\operatorname{rmin}(e),\\operatorname{rep}(e)\\bigr)\n   &&(e\\in I_n).\n\\end{aligned}\n$$\n\n等价地，对每个 $(a,b,c,d)\\in\\mathbb{Z}_{\\ge 0}^{4}$，$P_n$ 中第一个四元组等于 $(a,b,c,d)$ 的排列数，等于 $I_n$ 中第二个四元组等于 $(a,b,c,d)$ 的逆序序列数。",
+      "title": "Lin 与 Fu 关于排列和逆序序列四项统计量联合分布的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-151800-D897-LinFuFourStatisticEquidistribution",
+  "review_scope": {
+    "boundary_cases": "At length one each class has a single object with the same tuple. Below each forbidden pattern length there can be no occurrence. Impossible statistic tuples contribute a zero count on the corresponding side.",
+    "correspondence": {
+      "conclusion": "For each prescribed quadruple, the number of eligible permutations attaining it equals the number of eligible inversion sequences attaining it.",
+      "correspondence": "Shifting permutation indices and values by one preserves order and adjacency. Shifting only the inversion sequence index translates the strict one-based bound to the inclusive zero-based bound.",
+      "definitions": "The two domains use vincular avoidance on permutations and classical avoidance on inversion sequences. The target implements the two ordered lists of statistics by counting positions or distinct values.",
+      "hypotheses": "The length is positive. The permutation has distinct entries, the inversion sequence obeys the position bound, and both avoid the specified pattern in their respective domain.",
+      "reviewer": "site-review-BCFQ4tvihATlLf7udbVSgH8fhgLLPgj_2Oih00EyESg",
+      "scope": "The proposition states the full four-coordinate conjecture in the affirmative. The three-coordinate theorem leaves the third coordinate unconstrained and supplies only partial evidence.",
+      "source_statement": "The frozen statement represents Conjecture Four dot Two of the first Lin and Fu preprint, in Section Four on page eleven. Beaton and Britt restate it as Conjecture One dot Four."
+    },
+    "dependencies": "Mathlib supplies finite indices, permutations, ranges and cardinalities. The target encodes the admissibility predicates and statistic counts directly in Lean.",
+    "domains": "Permutations are bijections of a finite index set. An inversion sequence is a function on that set into the corresponding finite value set and satisfies the pointwise position bound.",
+    "nonvacuity": "The increasing permutation and the all-zero inversion sequence provide eligible objects at every positive length. Their existence makes both domains nonempty while the conjecture compares all statistic fibers.",
+    "preparer": "site-publication-7082943f16d95728f3e6ed3d9a450ac893beacf6",
+    "reviewer": "site-review-BCFQ4tvihATlLf7udbVSgH8fhgLLPgj_2Oih00EyESg",
+    "source_sha256": "59ae89fdf03e4472a74fd0fd383a83c6cc7c3baa85262109d16700b6d70a8f5c",
+    "target_digest": "74d44ef2a034d851fbe9f13372695fee78588f689e0bfa56fc54bb05e277b89c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhicong Lin",
+      "Shishuo Fu"
+    ],
+    "locator": "Section Four, Conjecture Four dot Two, page eleven.",
+    "path": "README.md",
+    "prior_credit": "Andrew M. Baxter and Mark Shattuck posed the earlier enumeration conjecture. Zhicong Lin and Shishuo Fu posed the four-statistic refinement and reported checking it for lengths one through nine. Nicholas Beaton and Nathan Britt proved the joint marginal of the first, second and fourth coordinates in Theorem One dot Six. The third coordinate pairs right-to-left maxima of permutations with right-to-left minima of inversion sequences and lies outside that theorem.",
+    "revision": "7082943f16d95728f3e6ed3d9a450ac893beacf6",
+    "sha256": "59ae89fdf03e4472a74fd0fd383a83c6cc7c3baa85262109d16700b6d70a8f5c"
+  },
+  "source_digest": "59ae89fdf03e4472a74fd0fd383a83c6cc7c3baa85262109d16700b6d70a8f5c",
+  "sources": {
+    "README.md": {
+      "sha256": "59ae89fdf03e4472a74fd0fd383a83c6cc7c3baa85262109d16700b6d70a8f5c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ n : ℕ, 0 < n →\n  let avoidsPermutationPattern (π : Equiv.Perm (Fin n)) : Prop :=\n    ¬ ∃ i j k l : Fin n,\n      j.val = i.val + 1 ∧ j < k ∧ k < l ∧\n        π k < π i ∧ π i < π j ∧ π j < π l\n  let isAvoidingInversionSequence (e : Fin n → Fin n) : Prop :=\n    (∀ i : Fin n, (e i).val ≤ i.val) ∧\n      ¬ ∃ i j k : Fin n, i < j ∧ j < k ∧ e i = e j ∧ e k < e i\n  let rightToLeftMinima (w : Fin n → Fin n) : ℕ :=\n    Nat.card {i : Fin n // ∀ j : Fin n, i < j → w i < w j}\n  let permutationStatistics (π : Equiv.Perm (Fin n)) : ℕ × ℕ × ℕ × ℕ :=\n    (rightToLeftMinima π,\n      Nat.card {i : Fin n // ∀ j : Fin n, j < i → π i < π j},\n      Nat.card {i : Fin n // ∀ j : Fin n, i < j → π j < π i},\n      Nat.card {i : Fin n // ∃ j : Fin n, j.val = i.val + 1 ∧ π i < π j})\n  let inversionStatistics (e : Fin n → Fin n) : ℕ × ℕ × ℕ × ℕ :=\n    (Nat.card {i : Fin n // (e i).val = 0},\n      Nat.card {i : Fin n // (e i).val = i.val},\n      rightToLeftMinima e,\n      n - Nat.card (Set.range e))\n  ∀ a b c d : ℕ,\n    Nat.card {π : Equiv.Perm (Fin n) //\n      avoidsPermutationPattern π ∧ permutationStatistics π = (a, b, c, d)} =\n    Nat.card {e : Fin n → Fin n //\n      isAvoidingInversionSequence e ∧ inversionStatistics e = (a, b, c, d)}\n\n)\n",
+    "state": "preparing",
+    "target_digest": "74d44ef2a034d851fbe9f13372695fee78588f689e0bfa56fc54bb05e277b89c"
+  },
+  "target_id": "proposition"
+}

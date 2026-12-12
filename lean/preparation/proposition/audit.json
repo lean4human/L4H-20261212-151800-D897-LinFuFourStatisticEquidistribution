@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Length zero lies outside the frozen domain. Under the usual empty-object conventions both empty objects have the all-zero tuple.",
+      "clause": "positive-length",
+      "conclusion": "For every admissible length the target compares the multiplicities of all ordered statistic quadruples.",
+      "definitions": "The variable is the common length of the permutation and the inversion sequence, with the same finite index set used for both.",
+      "dependencies": "The length domain uses natural numbers and its strict order, with finite index types formed from the given length.",
+      "hypotheses": "The sole global length hypothesis is strict positivity. The class restrictions operate inside each counting predicate.",
+      "nonvacuity": "Length one is in scope and each domain has an eligible object of length one, so the restriction leaves a nonempty comparison.",
+      "quantifiers": "The outer universal quantifier binds every natural length and restricts it to the positive lengths used in the source.",
+      "scope_and_credit": "The positive-length formulation follows the primary Lin and Fu setup and imposes no upper limit from their finite checks.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Below length four the required four positions cannot exist. Positions after the first pair may be adjacent or separated.",
+      "clause": "permutation-avoidance",
+      "conclusion": "The target excludes exactly the forbidden ordered quadruple of values and uses that predicate on the permutation side.",
+      "definitions": "The entries at the four chosen positions have ranks two, three, one and four in that order. The first two positions are consecutive.",
+      "dependencies": "The position and value shifts preserve strict comparisons, and equality of successive index values expresses adjacency directly.",
+      "hypotheses": "The domain consists of permutations, so their values are distinct. The second position immediately follows the first and strictly precedes the third and fourth.",
+      "nonvacuity": "The increasing permutation avoids the pattern at every positive length because its third selected value exceeds the first.",
+      "quantifiers": "Avoidance excludes an occurrence over all ordered quadruples of positions in the finite index set.",
+      "scope_and_credit": "Lin and Fu use the underlined vincular notation on page eleven. Beaton and Britt write the same pattern in dashed notation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first position only zero is allowed. Below length three there cannot be a forbidden triple.",
+      "clause": "inversion-sequence-avoidance",
+      "conclusion": "The Lean predicate requires the inversion bound and excludes all occurrences of the classical one-one-zero pattern.",
+      "definitions": "The entries in a forbidden occurrence have the first two equal and the third strictly smaller. The index order alone constrains their spacing.",
+      "dependencies": "With one subtracted from the index and values preserved, the strict upper bound in the source becomes the inclusive bound in Lean.",
+      "hypotheses": "The position bound places the integer entry between zero and one less than its one-based index, so it is representable in the finite value type.",
+      "nonvacuity": "The all-zero sequence satisfies the position bounds and avoids the pattern because its third selected entry can never be strictly smaller.",
+      "quantifiers": "The bound holds for every position, and every strictly increasing triple of positions is tested for a forbidden classical occurrence.",
+      "scope_and_credit": "The inversion-sequence definition is on page one of Lin and Fu, the avoidance convention on page two, and the chosen pattern on page eleven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The last position is both a right minimum and right maximum, and the first is a left minimum. The last position has no ascent successor.",
+      "clause": "record-and-ascent-statistics",
+      "conclusion": "The four counts appear in the source order of right-to-left minima, left-to-right minima, right-to-left maxima and ascents.",
+      "definitions": "Right minima look right for strictly larger values, left minima look left for strictly larger values, and right maxima look right for strictly smaller values.",
+      "dependencies": "Finite subtype cardinality counts the admissible positions once each. The right-minimum definition is reused for both kinds of word.",
+      "hypotheses": "The order tests for records are strict. For ascents the second position is the immediate successor and has a strictly larger entry.",
+      "nonvacuity": "The only length-one permutation has one record of each of the three types and zero ascents, so the resulting tuple is defined.",
+      "quantifiers": "Each record count ranges over all positions. An ascent requires a successor position in the same word.",
+      "scope_and_credit": "The permutation statistics are those in Lin and Fu Conjecture Four dot Two. Beaton and Britt omit right maxima in their three-coordinate theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length one the sole entry is zero and maximal, qualifies as a right minimum, and yields zero repetitions.",
+      "clause": "inversion-sequence-statistics",
+      "conclusion": "The source order is zero entries, maximal entries, right-to-left minima and repetitions, and the Lean tuple has exactly that order.",
+      "definitions": "The maximal-entry statistic counts equality to the local upper bound. Repetitions subtract the number of distinct values from the length.",
+      "dependencies": "The index shift for maximal entries and the finite cardinality of the function range implement the source formulas for maximal entries and repetitions.",
+      "hypotheses": "Strict right minima exclude ties with later equal entries. The cardinality of the range is at most the length, so natural subtraction gives the intended difference.",
+      "nonvacuity": "An all-zero sequence is eligible at every positive length and has exactly one strict right minimum and exactly one distinct value.",
+      "quantifiers": "Zero, maximal-entry and right-minimum counts range over the entire sequence, and repetitions use the set of values at all its positions.",
+      "scope_and_credit": "Lin and Fu name the right-minimum statistic on page nine and give the maximal-entry and repetition formulas on page eleven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Impossible tuples are represented by empty fibers. The tuple with the first three entries one and the fourth zero occurs once in each class at length one.",
+      "clause": "four-coordinate-equidistribution",
+      "conclusion": "The target equates the two finite fiber cardinalities, which is the exact meaning of equality of joint distributions on these finite classes.",
+      "definitions": "A statistic fiber is the subtype of avoiding objects whose complete ordered tuple equals the prescribed quadruple.",
+      "dependencies": "Both sides use finite subtype cardinality. No matching of labels or explicit bijection is required by the equality of distributions.",
+      "hypotheses": "Each cardinality is filtered by its own avoidance predicate and by equality of every coordinate to the same prescribed tuple.",
+      "nonvacuity": "Eligible objects exist at every positive length, and their full tuple gives a nonempty fiber on their respective side.",
+      "quantifiers": "After choosing any positive length, the conclusion ranges universally over four independently prescribed nonnegative integers.",
+      "scope_and_credit": "Lin and Fu posed the affirmative four-coordinate claim. Beaton and Britt prove the marginal on coordinates one, two and four, leaving the full claim open in their paper.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "36063e0094374410a06100188a5ecd238d6ae57bf487b168cf820c6983bf564f",
+  "repository": "lean4human/L4H-20261212-151800-D897-LinFuFourStatisticEquidistribution",
+  "reviewer_operation": "site-review-BCFQ4tvihATlLf7udbVSgH8fhgLLPgj_2Oih00EyESg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript reproduces the positive length domain, both avoidance conditions, all tuple definitions and equality of the multiplicities for each prescribed quadruple. The Lean proposition gives an equivalent zero-based encoding in the affirmative direction. The fourth section of the first Lin and Fu preprint is the original source for this joint claim. The earlier counting conjecture and the later three-coordinate theorem have distinct scopes.",
+  "source_digest": "59ae89fdf03e4472a74fd0fd383a83c6cc7c3baa85262109d16700b6d70a8f5c",
+  "target_id": "proposition"
+}
